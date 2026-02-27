@@ -1,0 +1,30 @@
+﻿<Window x:Class="MultiAI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MultiAI"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        mc:Ignorable="d"
+        Title="Multi-AI Dashboard" Height="768" Width="1366"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1E1E">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Background="#2D2D30">
+            <TextBlock Text="AI Models:" Foreground="White" VerticalAlignment="Center" Margin="10,10,15,10" FontWeight="Bold" />
+            <CheckBox x:Name="chkDeepSeek" Content="DeepSeek" IsChecked="True" Foreground="White" Margin="0,10,15,10" Checked="OnModelSelectionChanged" Unchecked="OnModelSelectionChanged" VerticalAlignment="Center"/>
+            <CheckBox x:Name="chkClaude" Content="Claude" IsChecked="True" Foreground="White" Margin="0,10,15,10" Checked="OnModelSelectionChanged" Unchecked="OnModelSelectionChanged" VerticalAlignment="Center"/>
+            <CheckBox x:Name="chkGemini" Content="Gemini" IsChecked="True" Foreground="White" Margin="0,10,15,10" Checked="OnModelSelectionChanged" Unchecked="OnModelSelectionChanged" VerticalAlignment="Center"/>
+            <CheckBox x:Name="chkNotebookLM" Content="NotebookLM" IsChecked="False" Foreground="White" Margin="0,10,15,10" Checked="OnModelSelectionChanged" Unchecked="OnModelSelectionChanged" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <Grid x:Name="BrowserGrid" Grid.Row="1">
+            <!-- Dynamically populated in code-behind -->
+        </Grid>
+    </Grid>
+</Window>
